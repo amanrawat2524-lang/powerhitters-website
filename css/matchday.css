@@ -48,3 +48,41 @@
 @media(max-width:800px) {
   .matchday-art svg {position:absolute;inset:0}
 }
+
+@media (max-width: 767px) {
+  .matchday {
+    display: block;
+    min-height: 0;
+    padding: 1rem 5vw 1.25rem;
+    --art-height: clamp(8.75rem, 37vw, 13rem);
+  }
+  .matchday-art {
+    position: absolute;
+    inset: 2.2rem 3vw auto auto;
+    width: 38%;
+    min-height: 0;
+    height: var(--art-height);
+  }
+  .matchday-art svg {object-fit: contain}
+  .matchday-player {right: 3%; height: 100%}
+  .matchday-kicker {font-size: .68rem; letter-spacing: .1em; margin: 0; gap: .7em}
+  .matchday h1 {
+    display: block;
+    align-content: center;
+    box-sizing: border-box;
+    width: 61%;
+    min-height: calc(var(--art-height) + .6rem);
+    font-size: clamp(2.05rem, 8.4vw, 3.65rem);
+    line-height: 1.04;
+    margin: 0;
+  }
+  .matchday .matchday-facts {margin: .6rem 0 .85rem; gap: .6rem .8rem; font-size: .9rem}
+  .matchday-facts dd {margin: .18rem 0 0; line-height: 1.2}
+  .matchday .matchday-prizes {padding: .7rem 0; grid-template-columns: 1.25fr 1fr 1fr}
+  .matchday dt {font-size: .64rem; letter-spacing: .09em}
+  .matchday-prizes dd {font-size: clamp(1.1rem, 4.8vw, 1.65rem)}
+  .matchday-prizes div:first-child dd {font-size: clamp(1.45rem, 6vw, 2.1rem)}
+  .matchday-actions {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; margin-top: .85rem}
+  .matchday-actions a {min-height: 44px; padding: .45rem .35rem; line-height: 1.18; font-size: .74rem}
+  .matchday-actions a:first-child span {display: none}
+}
