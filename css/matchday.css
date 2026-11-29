@@ -24,6 +24,8 @@
 .matchday-art svg {width:100%;height:100%;color:#456453;opacity:.8}
 .matchday-player {position:absolute;bottom:0;right:17%;height:97%;max-width:92%}
 .matchday-player img,.matchday-player video {display:block;width:100%;height:100%;object-fit:contain;object-position:bottom right}
+/* The supplied portrait ends at the thighs. Blend its lower edge into the turf. */
+.matchday-player {mask-image:linear-gradient(to bottom, black 0%, black 85%, transparent 100%)}
 .matchday-player video {position:absolute;inset:0}
 .matchday-art>span,.matchday-more {position:absolute;color:#ebeada;font-size:.7rem}
 .matchday-art>span {right:7%;bottom:20%;writing-mode:vertical-rl}
