@@ -21,6 +21,9 @@ document.addEventListener('DOMContentLoaded', function () {
     { image_url: 'images/season3/ocl-runners-up.jpg', caption: 'OCL — Season 3 Runners-up' },
     { image_url: 'images/season3/swing-things-third-place.jpg', caption: 'Swing Things — Season 3 Third Place' }
   ];
+  var topic = document.getElementById('s3-topic');
+  topic.addEventListener('change', render);
+  var podiumTopics = ['Winners and Runners-Up', 'Trophy and Award Ceremony', 'Team Photographs'];
   var uploadedPhotos = [];
   var photoLoadFailed = false;
 
@@ -49,6 +52,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (['all', 'season3', 'winners'].includes(currentFilter)) {
       filtered = season3PodiumPhotos.concat(filtered);
     }
+    document.getElementById('s3-topic-label').hidden = currentFilter !== 'season3';
+    if (currentFilter === 'season3' && topic.value) {
+      filtered = filtered.filter(photo => season3PodiumPhotos.includes(photo) ? podiumTopics.includes(topic.value) : photo.topic === topic.value);
+    }
     galGrid.innerHTML = '';
 
     if (isAdmin) {
@@ -62,7 +69,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (filtered.length === 0) {
-      var msg = photoLoadFailed ? 'Could not load photos.' : (emptyMessages[currentFilter] || 'No photos in this category yet.');
+      var msg = currentFilter === 'season3' && topic.value ? 'No photos in this category yet.' : photoLoadFailed ? 'Could not load photos.' : (emptyMessages[currentFilter] || 'No photos in this category yet.');
       var empty = document.createElement('div');
       empty.className = 'gal-item empty';
       empty.innerHTML = '<div class="ic">📷</div><span>' + msg + '</span>';
