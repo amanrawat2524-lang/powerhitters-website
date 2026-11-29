@@ -194,3 +194,12 @@
     radial-gradient(ellipse 600px 500px at 100% 20%, rgba(255,201,60,0.10), transparent 55%),
     linear-gradient(180deg, var(--turf-darker) 0%, var(--turf-dark) 40%, var(--turf-mid) 100%);
 }
+
+.season-result .s3-podium-photo, .home-latest-champions .s3-podium-photo, .ticket-main .s3-podium-photo {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  margin-block: 0.75rem;
+  border-radius: 0.5rem;
+}
