@@ -203,3 +203,6 @@
   margin-block: 0.75rem;
   border-radius: 0.5rem;
 }
+.season-result .s3-podium-photo {aspect-ratio: 4 / 3; object-fit: contain; background: #102c21;}
+#s3-topic-label:not([hidden]) {display: block; margin: 1rem 0;}
+#s3-topic {max-width: 100%; padding: .45rem;}
