@@ -14,3 +14,10 @@
 .s4-details fieldset {margin:1rem 0;padding:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
 .s4-details label {display:grid;gap:.3rem}
 .s4-details input,.s4-details button {padding:.65rem;min-width:0}
+.s4-announcement > .wrap {display:grid;grid-template-columns:minmax(0,1fr) minmax(14rem,22rem);align-items:center;gap:clamp(1.5rem,4vw,4rem)}
+.s4-poster {display:block;width:100%;max-width:22rem}
+.s4-poster img {display:block;width:100%;height:auto}
+@media (max-width:700px) {
+  .s4-announcement > .wrap {grid-template-columns:minmax(0,1fr)}
+  .s4-poster {justify-self:center}
+}
