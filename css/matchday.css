@@ -51,10 +51,16 @@
 
 @media (max-width: 767px) {
   .matchday {
-    display: block;
+    display: flex;
+    align-items: stretch;
     min-height: calc(100dvh - var(--matchday-nav, 88px));
     padding: 1rem 5vw 1.25rem;
     --art-height: clamp(8.75rem, 37vw, 13rem);
+  }
+  .matchday-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
   .matchday-art {
     position: absolute;
