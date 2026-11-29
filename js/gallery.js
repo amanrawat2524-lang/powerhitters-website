@@ -16,7 +16,13 @@ document.addEventListener('DOMContentLoaded', function () {
     button.setAttribute('aria-pressed', String(button.dataset.filter === currentFilter));
   });
   var isAdmin = false;
-  var allPhotos = [];
+  var season3PodiumPhotos = [
+    { image_url: 'images/season3/mumbra-11-winners.jpg', caption: 'Mumbra 11 — Season 3 Champions' },
+    { image_url: 'images/season3/ocl-runners-up.jpg', caption: 'OCL — Season 3 Runners-up' },
+    { image_url: 'images/season3/swing-things-third-place.jpg', caption: 'Swing Things — Season 3 Third Place' }
+  ];
+  var uploadedPhotos = [];
+  var photoLoadFailed = false;
 
   var emptyMessages = {
     season3: 'No Season 3 photos yet.',
@@ -32,17 +38,17 @@ document.addEventListener('DOMContentLoaded', function () {
       .select('*')
       .order('created_at', { ascending: false })
       .then(function (result) {
-        if (result.error) {
-          galGrid.innerHTML = '<div class="gal-item empty"><span>Could not load photos.</span></div>';
-          return;
-        }
-        allPhotos = result.data || [];
+        photoLoadFailed = Boolean(result.error);
+        if (!photoLoadFailed) uploadedPhotos = result.data || [];
         render();
       });
   }
 
   function render() {
-    var filtered = currentFilter === 'all' ? allPhotos : allPhotos.filter(function (p) { return p.category === currentFilter; });
+    var filtered = currentFilter === 'all' ? uploadedPhotos : uploadedPhotos.filter(function (p) { return p.category === currentFilter; });
+    if (['all', 'season3', 'winners'].includes(currentFilter)) {
+      filtered = season3PodiumPhotos.concat(filtered);
+    }
     galGrid.innerHTML = '';
 
     if (isAdmin) {
@@ -56,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (filtered.length === 0) {
-      var msg = currentFilter === 'all' ? 'No photos yet.' : (emptyMessages[currentFilter] || 'No photos in this category yet.');
+      var msg = photoLoadFailed ? 'Could not load photos.' : (emptyMessages[currentFilter] || 'No photos in this category yet.');
       var empty = document.createElement('div');
       empty.className = 'gal-item empty';
       empty.innerHTML = '<div class="ic">📷</div><span>' + msg + '</span>';
@@ -207,6 +213,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // Public photos remain available when no approved admin session exists.
+  render();
   loadPhotos();
   async function refreshAccess() {
     try { await window.PowerHittersRequireAdmin(supabaseClient); isAdmin = true; }
