@@ -84,7 +84,7 @@
 .partners-page .pp-contact .eyeline{font-size:8px}
 .partners-page .pp-contact h2{font-size:48px}
 .partners-page .pp-contact p:not(.eyeline){font-size:14px}
-.partners-page .pp-contact .button{min-height:54px;font-size:10px;gap:24px}
+
 }
 @media(prefers-reduced-motion:reduce){.partners-page .pp-partner-card,.partners-page .pp-partner-card::after{transition:none}}
 

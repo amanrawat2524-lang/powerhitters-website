@@ -1,8 +1,4 @@
-.site-nav .brand-light {color:#ffcd13}
-.public-site .site-nav {background:#03251a}
-.public-site .site-nav .wrap {max-width:1760px;width:100%;padding-inline:6%;gap:1.3vw}
-.site-nav .navlinks a {font-family:Anton,Impact,sans-serif;text-transform:uppercase}
-.matchday {--gold:#ffcc0c;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:calc(100svh - var(--matchday-nav,88px));background:#052d20;color:#f7f4e9;padding:clamp(2rem,5vh,5rem) 6.7vw}
+.matchday {--gold:#ffcc0c;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:calc(100svh - var(--site-nav-height));background:#052d20;color:#f7f4e9;padding:clamp(2rem,5vh,5rem) 6.7vw}
 .matchday-content {width:53%;max-width:58rem;position:relative}
 .matchday-kicker,.matchday dt,.matchday-more,.matchday-art>span {text-transform:uppercase;letter-spacing:.13em;font-weight:700}
 .matchday-kicker {font-size:clamp(.7rem,1vw,1.1rem);display:flex;align-items:center;gap:1.2em;margin:0 0 1.6em}
@@ -18,8 +14,7 @@
 .matchday-prizes dd {font-size:clamp(1.35rem,2.1vw,2.8rem);color:var(--gold);line-height:1}
 .matchday-prizes div:first-child dd {font-size:clamp(2rem,3.4vw,4rem)}
 .matchday-actions {display:flex;gap:1.5vw;margin-top:clamp(1.2rem,4vh,3rem)}
-.matchday-actions a {flex:1;text-align:center;align-content:center;padding:1em .55em;border:1px solid currentColor;color:inherit;text-transform:uppercase;font-size:clamp(.72rem,1.12vw,1.25rem);font-weight:800;text-decoration:none}
-.matchday-actions a:first-child {color:#05291e;background:var(--gold);border-color:var(--gold)}
+.matchday-actions .button {flex:1}
 .matchday-art {position:absolute;inset:0 0 0 54%;z-index:-1}
 .matchday-art svg {width:100%;height:100%;color:#456453;opacity:.8}
 .matchday-player {position:absolute;bottom:0;right:17%;height:97%;max-width:92%}
@@ -36,14 +31,13 @@
 .matchday h1 {font-size:clamp(3rem,10.5vw,5rem)}
 .matchday-art {position:relative;inset:auto;grid-row:2;width:100%;height:100%;min-height:13rem}
 .matchday-player {right:5%;height:100%}
-.matchday-art>span,.matchday-more {display:none}
+.matchday-art>span,.matchday .matchday-more {display:none}
 .matchday .matchday-facts {grid-template-columns:repeat(2,1fr);gap:.9rem;font-size:.95rem}
 .matchday-facts div:nth-child(3) {border:0;padding:0}
 .matchday-actions {gap:.6rem}
 }
 @media(min-width:801px) {
   .matchday h1 {width:80%;transform:scaleX(1.25);transform-origin:left}
-  .public-site .site-nav .navlinks a {font-weight:400;font-size:clamp(.76rem,1vw,1.05rem)}
 }
 @media(max-width:800px) {
   .matchday-art svg {position:absolute;inset:0}
@@ -86,6 +80,7 @@
   .matchday-prizes dd {font-size: clamp(1.1rem, 4.8vw, 1.65rem)}
   .matchday-prizes div:first-child dd {font-size: clamp(1.45rem, 6vw, 2.1rem)}
   .matchday-actions {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; margin-top: .85rem}
-  .matchday-actions a {min-width: 0; min-height: 44px; padding: .6rem .5rem; line-height: 1.3; font-size: .875rem}
   .matchday-actions a:first-child span {display: none}
 }
+
+@media(max-width:700px){.matchday-actions{grid-template-columns:1fr}}

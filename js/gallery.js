@@ -63,7 +63,8 @@ document.addEventListener('DOMContentLoaded', function () {
     galGrid.innerHTML = '';
 
     if (isAdmin) {
-      var addTile = document.createElement('div');
+      var addTile = document.createElement('button');
+      addTile.type = 'button';
       addTile.className = 'gal-add-tile';
       addTile.innerHTML = '<div class="plus">+</div><span>Add Photo</span>';
       addTile.addEventListener('click', function () {
@@ -129,7 +130,10 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function closeLightbox() {
     lightbox.classList.remove('open');
-    if (photoTrigger && photoTrigger.isConnected) photoTrigger.focus();
+    var focusTarget = photoTrigger && photoTrigger.isConnected
+      ? photoTrigger
+      : document.querySelector('.gal-filter.active');
+    if (focusTarget) focusTarget.focus();
   }
   document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
   document.addEventListener('keydown', function (event) {
