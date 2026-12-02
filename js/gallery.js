@@ -17,13 +17,10 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   var isAdmin = false;
   var season3PodiumPhotos = [
-    { image_url: 'images/season3/mumbra-11-winners.jpg', caption: 'Mumbra 11 — Season 3 Champions' },
-    { image_url: 'images/season3/ocl-runners-up.jpg', caption: 'OCL — Season 3 Runners-up' },
-    { image_url: 'images/season3/swing-things-third-place.jpg', caption: 'Swing Things — Season 3 Third Place' }
+    { image_url: 'images/season3/mumbra-11-winners.webp', caption: 'Mumbra 11 — Season 3 Champions', isWinner: true },
+    { image_url: 'images/season3/ocl-runners-up.webp', caption: 'OCL — Season 3 Runners-up' },
+    { image_url: 'images/season3/swing-things-third-place.webp', caption: 'Swing Things — Season 3 Third Place' }
   ];
-  var topic = document.getElementById('s3-topic');
-  topic.addEventListener('change', render);
-  var podiumTopics = ['Winners and Runners-Up', 'Trophy and Award Ceremony', 'Team Photographs'];
   var uploadedPhotos = [];
   var photoLoadFailed = false;
 
@@ -47,14 +44,21 @@ document.addEventListener('DOMContentLoaded', function () {
       });
   }
 
+  function isWinnerPhoto(photo) {
+    // Season uploads keep their season category. Include explicitly captioned
+    // winners without guessing award types from filenames or unrelated text.
+    return photo.isWinner === true || photo.category === 'winners' ||
+      /^(winners?|champions?)$/i.test((photo.caption || '').trim());
+  }
+
   function render() {
-    var filtered = currentFilter === 'all' ? uploadedPhotos : uploadedPhotos.filter(function (p) { return p.category === currentFilter; });
-    if (['all', 'season3', 'winners'].includes(currentFilter)) {
+    var filtered = currentFilter === 'all' ? uploadedPhotos : uploadedPhotos.filter(function (p) {
+      return currentFilter === 'winners' ? isWinnerPhoto(p) : p.category === currentFilter;
+    });
+    if (currentFilter === 'winners') {
+      filtered = season3PodiumPhotos.filter(isWinnerPhoto).concat(filtered);
+    } else if (currentFilter === 'all' || currentFilter === 'season3') {
       filtered = season3PodiumPhotos.concat(filtered);
-    }
-    document.getElementById('s3-topic-label').hidden = currentFilter !== 'season3';
-    if (currentFilter === 'season3' && topic.value) {
-      filtered = filtered.filter(photo => season3PodiumPhotos.includes(photo) ? podiumTopics.includes(topic.value) : photo.topic === topic.value);
     }
     galGrid.innerHTML = '';
 
@@ -69,7 +73,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (filtered.length === 0) {
-      var msg = currentFilter === 'season3' && topic.value ? 'No photos in this category yet.' : photoLoadFailed ? 'Could not load photos.' : (emptyMessages[currentFilter] || 'No photos in this category yet.');
+      var msg = photoLoadFailed ? 'Could not load photos.' : (emptyMessages[currentFilter] || 'No photos in this category yet.');
       var empty = document.createElement('div');
       empty.className = 'gal-item empty';
       empty.innerHTML = '<div class="ic">📷</div><span>' + msg + '</span>';

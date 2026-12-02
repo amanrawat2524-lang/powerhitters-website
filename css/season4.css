@@ -11,9 +11,18 @@
 .s4-details section {border-bottom:1px solid #668476;padding-bottom:1.5rem;scroll-margin-top:6rem}
 .s4-details h2 {margin-bottom:.5rem}
 .s4-details a {text-decoration:underline}
-.s4-details fieldset {margin:1rem 0;padding:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
-.s4-details label {display:grid;gap:.3rem}
-.s4-details input,.s4-details button {padding:.65rem;min-width:0}
+.s4-season-name {white-space:nowrap}
+.s4-rule-list,.s4-registration-steps {padding-left:1.25rem;margin:1rem 0;line-height:1.65}
+.s4-rule-list li,.s4-registration-steps li {margin:.45rem 0}
+.s4-details .s4-registration {padding:clamp(1.25rem,3vw,2rem);border:1px solid #668476;border-radius:.3rem;background:#f1f3e9;color:#103929}
+.s4-registration-label {font-size:.8125rem;letter-spacing:.08em;font-weight:800}
+.s4-registration-facts {display:flex;flex-wrap:wrap;gap:1rem 2.5rem;margin:1.5rem 0}
+.s4-registration-facts dt {font-size:.875rem}
+.s4-registration-facts dd {margin:.3rem 0 0;font-weight:700}
+.s4-registration-actions {display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.5rem;margin-top:1.5rem}
+.s4-registration-actions a {min-height:44px;display:inline-flex;align-items:center;line-height:1.4}
+.s4-details .s4-registration-button {padding:.85rem 1.2rem;background:#103929;color:#fff;border-radius:.3rem;font-weight:700;text-decoration:none;gap:.5rem}
+.s4-registration-button:focus-visible {outline:3px solid #826200;outline-offset:4px}
 .s4-announcement > .wrap {display:grid;grid-template-columns:minmax(0,1fr) minmax(14rem,22rem);align-items:center;gap:clamp(1.5rem,4vw,4rem)}
 .s4-poster {display:block;width:100%;max-width:22rem}
 .s4-poster img {display:block;width:100%;height:auto}

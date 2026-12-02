@@ -206,3 +206,115 @@
 .season-result .s3-podium-photo {aspect-ratio: 4 / 3; object-fit: contain; background: #102c21;}
 #s3-topic-label:not([hidden]) {display: block; margin: 1rem 0;}
 #s3-topic {max-width: 100%; padding: .45rem;}
+
+/* Mobile readability only: keep the approved desktop and tablet styling intact. */
+@media (max-width: 767px) {
+  body.public-site .brand small {
+    font-size: .75rem;
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+  body.public-site .site-nav .navlinks {
+    max-height: calc(100svh - 5rem);
+    overflow-y: auto;
+  }
+  body.public-site .site-nav .navlinks a {
+    font-size: 1rem;
+    min-height: 44px;
+    line-height: 1.4;
+    padding-block: .75rem;
+  }
+  body.public-site .eyeline,
+  body.public-site .page-hero .eyebrow,
+  body.public-site .section-heading > .eyeline,
+  body.public-site.media-home .home-archive-heading .eyeline,
+  body.public-site.media-home .home-latest-champions > .eyeline,
+  body.public-site.media-home .home-past-champions .eyeline {
+    font-size: .8125rem;
+    line-height: 1.5;
+    letter-spacing: .06em;
+  }
+  body.public-site .section-index,
+  body.public-site .season-story-top,
+  body.public-site .season-story-top > span + span,
+  body.public-site .archive-photo small,
+  body.public-site .founder-roster small,
+  body.public-site.media-home .home-season-status {
+    font-size: .75rem;
+    line-height: 1.5;
+  }
+  body.public-site .button,
+  body.public-site .text-link,
+  body.public-site .section-heading .text-link,
+  body.public-site.media-home .highlights-intro .button,
+  body.public-site.media-home .home-season-body .text-link,
+  body.public-site.media-home .home-archive-heading .text-link,
+  body.public-site.media-home .home-latest-champions > .text-link,
+  body.public-site.media-home .button-green {
+    font-size: .875rem;
+    min-height: 44px;
+    line-height: 1.4;
+    gap: .75rem;
+    max-width: 100%;
+  }
+  body.public-site .section-heading,
+  body.public-site.media-home .home-archive-heading {
+    flex-wrap: wrap;
+  }
+  body.public-site .hero-description,
+  body.public-site .section-lead > p,
+  body.public-site .highlights-intro > p,
+  body.public-site .content-formats p,
+  body.public-site .community-layout > div > p,
+  body.public-site .founder-roster p,
+  body.public-site .page-hero p.lede,
+  body.public-site .about-intro-copy,
+  body.public-site.media-home .section-lead > p,
+  body.public-site.media-home .home-about-layout > div > p:not(.eyeline),
+  body.public-site.media-home .highlights-intro > p,
+  body.public-site.media-home .home-partner-invitation p,
+  body.public-site.media-home .home-footer-description {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  body.public-site .season-stories dt,
+  body.public-site .season-stories dd,
+  body.public-site .season-date,
+  body.public-site .podium-line small,
+  body.public-site .podium-line span,
+  body.public-site.media-home .home-season-venue,
+  body.public-site.media-home .home-season-date,
+  body.public-site.media-home .home-champion-subtitle,
+  body.public-site.media-home .home-podium-row span,
+  body.public-site.media-home .home-podium-row small,
+  body.public-site.media-home .home-result-context,
+  body.public-site.media-home .home-past-champions p:not(.eyeline) {
+    font-size: .875rem;
+    line-height: 1.5;
+  }
+  body.public-site .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.public-site .footer-grid > div > p {
+    font-size: .875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  body.public-site .footer-grid > div > a,
+  body.public-site .footer-grid > div > span {
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  body.public-site .footer-grid > div > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0;
+    padding-block: .5rem;
+  }
+  body.public-site .footer-bottom {
+    font-size: .75rem;
+    line-height: 1.5;
+  }
+}
