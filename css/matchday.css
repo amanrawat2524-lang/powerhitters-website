@@ -80,7 +80,6 @@
   .matchday-prizes dd {font-size: clamp(1.1rem, 4.8vw, 1.65rem)}
   .matchday-prizes div:first-child dd {font-size: clamp(1.45rem, 6vw, 2.1rem)}
   .matchday-actions {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; margin-top: .85rem}
-  .matchday-actions a:first-child span {display: none}
 }
 
 @media(max-width:700px){.matchday-actions{grid-template-columns:1fr}}

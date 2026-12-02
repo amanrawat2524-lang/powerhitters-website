@@ -25,11 +25,11 @@ html{scrollbar-gutter:stable}
 .public-site .site-nav .navlinks a.active::after{background:#ffc93c;bottom:1px;height:3px}
 .public-site .nav-social{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 14px;color:#fff;border:1px solid #4a6352;border-radius:3px;font-family:var(--control-font);font-size:.75rem;font-weight:700;line-height:1.4;letter-spacing:.04em;white-space:nowrap;flex-shrink:0;transition:background-color .18s,border-color .18s}
 .public-site .nav-social:hover{background:#123a29;border-color:#ffc93c}
-.public-site .nav-social span{color:#ffc93c;font-family:Arial,sans-serif;font-size:18px;line-height:1}
+.public-site .nav-social .action-icon{color:#ffc93c}
 .public-site .burger{width:44px;height:44px;min-width:44px;min-height:44px;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #4a6352;border-radius:3px}
 .public-site .burger:hover{background:#123a29}
 .public-site :is(.button,.btn){display:inline-flex;align-items:center;justify-content:center;gap:.75rem;min-width:0;max-width:100%;min-height:var(--control-height);padding:5px 20px;border:1px solid transparent;border-radius:3px;font-family:var(--control-font);font-size:var(--control-size);font-weight:700;line-height:20px;letter-spacing:.04em;text-transform:uppercase;text-align:center;text-decoration:none;white-space:normal;overflow-wrap:break-word;cursor:pointer;box-shadow:none;transition:background-color .18s,color .18s,border-color .18s}
-.public-site :is(.button,.btn) span[aria-hidden]{flex-shrink:0;font-family:Arial,sans-serif;font-size:18px;font-weight:400;line-height:1}
+.public-site .action-icon{display:inline-block;flex:0 0 18px;width:18px;height:18px;vertical-align:middle}
 .public-site :is(.button,.btn,.gal-filter):is(:hover,:active,:focus-visible){transform:none}
 .public-site :is(button,.button,.btn):disabled{opacity:.55;cursor:not-allowed}
 .public-site .button-green{background:#0c2b1f;color:#f3efe0}
@@ -67,7 +67,6 @@ html{scrollbar-gutter:stable}
 .public-site .blue-text{color:#0c2b1f}
 .public-site .silver-text{color:#c9c4b0}
 .public-site .text-link{display:inline-flex;align-items:center;justify-content:space-between;gap:.75rem;min-width:0;max-width:100%;min-height:44px;border-bottom:1px solid #7c8976;padding:10px 0;color:#10281f;font-family:var(--control-font);font-size:var(--control-size);font-weight:700;letter-spacing:.04em;line-height:20px;text-transform:uppercase;text-decoration:none;overflow-wrap:break-word;transition:color .18s,border-color .18s}
-.public-site .text-link span[aria-hidden]{flex-shrink:0;font-family:Arial,sans-serif;font-size:18px;font-weight:400;line-height:1}
 .public-site .text-link.light{color:#f3efe0;border-color:#586f5b}
 .public-site .editorial-hero{background:#0c2b1f;color:#fff;overflow:hidden}
 .public-site .hero-layout{display:grid;grid-template-columns:1.08fr 1fr;gap:36px;align-items:center;min-height:660px;padding-top:46px;padding-bottom:46px}
