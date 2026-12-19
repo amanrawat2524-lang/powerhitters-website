@@ -83,3 +83,36 @@
 }
 
 @media(max-width:700px){.matchday-actions{grid-template-columns:1fr}}
+
+/* Season 04 hero entrance */
+.matchday-line{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+.matchday{--hero-ease:cubic-bezier(.17,.82,.22,1)}
+.matchday-kicker{animation:ph-rise .55s var(--hero-ease) backwards}
+.matchday-line{animation:ph-headline .69s var(--hero-ease) .07s backwards}
+.matchday-line:last-child{animation-delay:.18s}
+.matchday-line em{display:inline-block;animation:ph-rise .6s var(--hero-ease) .32s backwards}
+.matchday-player{animation:ph-player 1.15s var(--hero-ease) .08s backwards}
+.matchday-art svg{animation:ph-marks 1.35s var(--hero-ease) backwards}
+.matchday-art svg g:last-child{animation:ph-trace 1.35s cubic-bezier(.29,.6,.21,1) .1s backwards}
+.matchday-facts>div:nth-child(1){--hero-delay:235ms}
+.matchday-facts>div:nth-child(2){--hero-delay:285ms}
+.matchday-facts>div:nth-child(3){--hero-delay:335ms}
+.matchday-facts>div:nth-child(4){--hero-delay:385ms}
+.matchday-prizes>div:nth-child(1){--hero-delay:435ms}
+.matchday-prizes>div:nth-child(2){--hero-delay:485ms}
+.matchday-prizes>div:nth-child(3){--hero-delay:535ms}
+.matchday-facts>div,.matchday-prizes>div{animation:ph-rise .54s var(--hero-ease) var(--hero-delay) backwards}
+.matchday-prizes{animation:ph-rules .68s var(--hero-ease) .31s backwards}
+.matchday-actions .button{animation:ph-soft .45s ease-out .45s backwards}
+.matchday .s4-presenter,.matchday-more,.matchday-art>span{animation:ph-soft .65s ease-out .62s backwards}
+.matchday-actions .action-icon{transition:translate .22s ease}
+.matchday-actions a:hover .action-icon{translate:3px -2px}
+@keyframes ph-headline{from{clip-path:inset(0 0 100% 0);translate:0 .45em}to{clip-path:inset(-5%);translate:0 0}}
+@keyframes ph-trace{from{stroke-dasharray:0 4000}to{stroke-dasharray:4000 4000}}
+@keyframes ph-marks{from{opacity:0;translate:0 -4%}}
+@keyframes ph-player{from{opacity:0;translate:8% 4%;scale:1.045}}
+@keyframes ph-rise{from{opacity:0;translate:0 14px}}
+@keyframes ph-rules{from{border-color:transparent}}
+@keyframes ph-soft{from{opacity:.48}}
+}
