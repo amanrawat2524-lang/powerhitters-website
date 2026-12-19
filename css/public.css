@@ -1,3 +1,27 @@
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/anton.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Work Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/work-sans.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono.woff2") format("woff2");
+}
+
 /* Public editorial theme. Admin, payment and scorer screens do not load this file. */
 .public-site{--turf-dark:#0c2b1f;--turf-darker:#071a12;--turf-mid:#123a29;--chalk:#f3efe0;--chalk-dim:#c9c4b0;--floodlight:#ffc93c;--floodlight-dim:#c99a1f;--leather:#b7342e;--ink:#0f1d16;--line:rgba(243,239,224,.15);--line-strong:rgba(243,239,224,.28);background:#f3efe0;color:#0f1d16}
 .public-site .wrap{max-width:1280px;padding:0 40px}

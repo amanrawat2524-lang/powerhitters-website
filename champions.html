@@ -19,10 +19,8 @@
     type="image/jpeg"
   >
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Work+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
+  <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/work-sans.woff2" as="font" type="font/woff2" crossorigin>
 
   <link
     rel="stylesheet"
@@ -195,9 +193,9 @@
   <div class="wrap">
     <div class="sec-head"><div><div class="sec-eyebrow">SEASON 3 · SUCCESSFULLY CONCLUDED</div><h2 class="sec-title display" id="season3Title">THE FINAL <span class="accent">RESULTS.</span></h2></div><p class="sec-sub">PowerHitters Turf Tournament — Season 3<br>26–27 September 2026 · Dropouts Turf, Vasai West</p></div>
     <div class="season-results-grid">
-  <article class="season-result season-result-champion"><img class="s3-podium-photo" src="images/season3/mumbra-11-winners.webp" alt="Mumbra 11 with the Season 3 champions trophy" width="1920" height="1080" loading="lazy"><p class="result-place">Champions</p><h3 class="display">MUMBRA 11</h3><p class="result-prize">₹25,000</p></article>
-  <article class="season-result"><img class="s3-podium-photo" src="images/season3/ocl-runners-up.webp" alt="OCL at the Season 3 runners-up presentation" width="1920" height="1440" loading="lazy"><p class="result-place">Runners-Up</p><h3 class="display">OCL</h3><p class="result-prize">₹10,000</p></article>
-  <article class="season-result"><img class="s3-podium-photo" src="images/season3/swing-things-third-place.webp" alt="Swing Things receiving the Season 3 third-place trophy" width="1920" height="1080" loading="lazy"><p class="result-place">2nd Runners-Up</p><h3 class="display">SWING THINGS</h3><p class="result-prize">₹5,000</p></article>
+  <article class="season-result season-result-champion"><img class="s3-podium-photo" src="images/season3/mumbra-11-winners.webp" srcset="images/season3/mumbra-11-winners-800.webp 800w, images/season3/mumbra-11-winners.webp 1600w" sizes="(max-width: 767px) 92vw, 60vw" alt="Mumbra 11 with the Season 3 champions trophy" width="1920" height="1080" loading="lazy"><p class="result-place">Champions</p><h3 class="display">MUMBRA 11</h3><p class="result-prize">₹25,000</p></article>
+  <article class="season-result"><img class="s3-podium-photo" src="images/season3/ocl-runners-up.webp" srcset="images/season3/ocl-runners-up-800.webp 800w, images/season3/ocl-runners-up.webp 1600w" sizes="(max-width: 767px) 92vw, 60vw" alt="OCL at the Season 3 runners-up presentation" width="1920" height="1440" loading="lazy"><p class="result-place">Runners-Up</p><h3 class="display">OCL</h3><p class="result-prize">₹10,000</p></article>
+  <article class="season-result"><img class="s3-podium-photo" src="images/season3/swing-things-third-place.webp" srcset="images/season3/swing-things-third-place-800.webp 800w, images/season3/swing-things-third-place.webp 1600w" sizes="(max-width: 767px) 92vw, 60vw" alt="Swing Things receiving the Season 3 third-place trophy" width="1920" height="1080" loading="lazy"><p class="result-place">2nd Runners-Up</p><h3 class="display">SWING THINGS</h3><p class="result-prize">₹5,000</p></article>
 </div>
     <div class="season-summary"><span><strong>32</strong> Teams</span><span><strong>31</strong> Matches</span><span><strong>₹40,000</strong> Total Prize Pool</span></div>
     <p class="season-thanks">Thank you to every team, supporter and partner who made Season 3 possible.</p>
@@ -222,7 +220,7 @@
         class="champ-photo-banner"
         style="
           background-image:
-          url('images/season2-winner.jpg');
+          url('images/season2-winner.webp');
         "
       >
 
@@ -284,7 +282,7 @@
         class="champ-photo-banner"
         style="
           background-image:
-          url('images/season1-winner.jpg');
+          url('images/season1-winner.webp');
         "
       >
 

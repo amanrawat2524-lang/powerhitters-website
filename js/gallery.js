@@ -9,6 +9,23 @@ document.addEventListener('DOMContentLoaded', function () {
   var SUPABASE_KEY = 'sb_publishable_h654diItHmAibeSCRd1y6w_iyLyPB-4';
   var supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+  // The converter is only needed for HEIC uploads by approved admins.
+  function loadHeicConverter() {
+    if (window.heic2any) return Promise.resolve(window.heic2any);
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+      script.integrity = 'sha384-OTofQ0MEeiSgh62havBcemCIK0gqj809wX6UA0uPISNMRnR6NZyCdGzX3SbLrgwL';
+      script.crossOrigin = 'anonymous';
+      script.onload = function () {
+        if (window.heic2any) resolve(window.heic2any);
+        else reject(new Error('Converter unavailable'));
+      };
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
   var requestedSeason = new URLSearchParams(window.location.search).get('season');
   var currentFilter = ['season1', 'season2', 'season3'].indexOf(requestedSeason) !== -1 ? requestedSeason : 'all';
   document.querySelectorAll('.gal-filter').forEach(function (button) {
@@ -210,9 +227,12 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    if (isHeic && window.heic2any) {
+    if (isHeic) {
       submitBtn.textContent = 'Converting...';
-      heic2any({ blob: file, toType: 'image/jpeg', quality: 0.85 })
+      loadHeicConverter()
+        .then(function (convert) {
+          return convert({ blob: file, toType: 'image/jpeg', quality: 0.85 });
+        })
         .then(function (convertedBlob) {
           proceedWithFile(convertedBlob, 'jpg');
         })
